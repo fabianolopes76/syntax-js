@@ -1,0 +1,13 @@
+services:
+  app:
+    build:
+      context: .
+      target: dev # Escolhe o estágio do Dockerfile baseado na env
+    ports:
+      - "3000:3000"
+    volumes:
+      - .:/app
+      - /app/node_modules
+      - /app/.next
+    environment:
+      - NODE_ENV=${NODE_ENV:-development}
